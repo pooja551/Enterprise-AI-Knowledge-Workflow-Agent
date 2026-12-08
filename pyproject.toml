@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "enterprise-ai-knowledge-workflow-agent"
+version = "0.1.0"
+description = "Production-style enterprise RAG and workflow agent"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115.12,<0.116",
+    "uvicorn[standard]>=0.34,<1",
+    "pydantic>=2.10,<3",
+    "pydantic-settings>=2.7,<3",
+    "sqlalchemy>=2.0.36,<3",
+    "alembic>=1.14,<2",
+    "psycopg[binary]>=3.2,<4",
+    "pgvector>=0.3.6,<1",
+    "openai>=1.60,<2",
+    "langgraph>=0.2,<2",
+    "PyJWT>=2.10,<3",
+    "pwdlib[argon2]>=0.2,<1",
+    "pypdf>=5.1,<6",
+    "python-docx>=1.1,<2",
+    "python-multipart>=0.0.20,<1",
+]
+
+[project.optional-dependencies]
+test = [
+    "httpx>=0.28,<1",
+    "pytest>=8.3,<9",
+    "pytest-cov>=6,<7",
+    "pytest-asyncio>=0.24,<1",
+]
+dev = [
+    "ruff>=0.9,<1",
+]
+
+[project.scripts]
+enterprise-ai-create-user = "app.auth.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

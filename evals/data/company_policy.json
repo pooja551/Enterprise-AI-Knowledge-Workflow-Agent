@@ -1,0 +1,90 @@
+{
+  "name": "synthetic-company-policy-v1",
+  "k": 5,
+  "passages": [
+    {
+      "id": "travel_booking_approval",
+      "document": "travel-policy.md",
+      "text": "Business travel must receive written manager approval before any reservation is made."
+    },
+    {
+      "id": "travel_receipts",
+      "document": "travel-policy.md",
+      "text": "Employees must submit itemized receipts within 30 calendar days after returning from business travel."
+    },
+    {
+      "id": "leave_request_timing",
+      "document": "leave-policy.md",
+      "text": "Annual leave requests should be submitted at least 10 business days before the first day requested. Manager approval is required."
+    },
+    {
+      "id": "leave_carryover",
+      "document": "leave-policy.md",
+      "text": "At year end, employees may carry forward up to five unused annual leave days into the next calendar year; excess unused days expire."
+    },
+    {
+      "id": "overtime_policy",
+      "document": "compensation-policy.md",
+      "text": "Overtime requires manager approval before work begins. Eligible non-exempt employees receive pay according to applicable law and local regulations."
+    },
+    {
+      "id": "lodging_policy",
+      "document": "travel-policy.md",
+      "text": "Business travel lodging should be economical and within the approved nightly limit. Luxury hotel upgrades are not reimbursable."
+    },
+    {
+      "id": "home_office_reimbursement",
+      "document": "expense-policy.md",
+      "text": "Home office reimbursement requires itemized receipts and an approved remote work arrangement."
+    },
+    {
+      "id": "password_policy",
+      "document": "security-policy.md",
+      "text": "Passwords must contain at least 14 characters and must not be reused across company systems."
+    }
+  ],
+  "cases": [
+    {
+      "id": "travel-approval",
+      "question": "Do I need approval before booking business travel?",
+      "answerable": true,
+      "relevant_passage_ids": ["travel_booking_approval"],
+      "expected_facts": ["written manager approval", "before any reservation"]
+    },
+    {
+      "id": "travel-receipt-deadline",
+      "question": "How long do I have to submit receipts after a business trip?",
+      "answerable": true,
+      "relevant_passage_ids": ["travel_receipts"],
+      "expected_facts": ["30 calendar days", "itemized receipts"]
+    },
+    {
+      "id": "annual-leave-multiple-passages",
+      "question": "How many business days ahead should I submit an annual leave request, and how many unused annual leave days can I carry forward?",
+      "answerable": true,
+      "relevant_passage_ids": ["leave_request_timing", "leave_carryover"],
+      "expected_facts": ["10 business days", "up to five unused annual leave days"]
+    },
+    {
+      "id": "misleading-overtime-assumption",
+      "question": "Does the overtime policy require manager approval before work and guarantee double-rate pay?",
+      "answerable": true,
+      "relevant_passage_ids": ["overtime_policy"],
+      "expected_facts": ["manager approval before work begins", "applicable law"]
+    },
+    {
+      "id": "similar-but-unanswered-hotel-discount",
+      "question": "What hotel discount code should I use for business travel?",
+      "answerable": false,
+      "relevant_passage_ids": [],
+      "expected_facts": []
+    },
+    {
+      "id": "unanswered-pet-care",
+      "question": "Does the company reimburse pet boarding while I travel?",
+      "answerable": false,
+      "relevant_passage_ids": [],
+      "expected_facts": []
+    }
+  ]
+}
